@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automotive Analytics & Technology Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, Arial, sans-serif;
+            background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .quiz-container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(6px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 40px -12px rgba(0, 20, 40, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+            padding: 2rem 2rem 1.5rem;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #1a2b4c;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        h1 span {
+            background: #1a2b4c;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            letter-spacing: 0.02em;
+        }
+        .subhead {
+            text-align: center;
+            color: #3e5a7c;
+            font-weight: 400;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #b7c9e0;
+            padding-bottom: 1rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0b2b4a;
+            margin: 1.5rem 0 1rem 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-left: 8px solid #2e6b9e;
+            padding-left: 1rem;
+        }
+        .section-title i {
+            font-style: normal;
+            background: #2e6b9e;
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.25rem 1.5rem 1.1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 20, 30, 0.08), 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #e2ecf9;
+            transition: all 0.15s ease;
+        }
+        .question-card:hover {
+            border-color: #aac8e8;
+            box-shadow: 0 8px 18px -6px rgba(23, 55, 95, 0.15);
+        }
+        .question-text {
+            font-weight: 600;
+            color: #0e2d4b;
+            font-size: 1.08rem;
+            margin-bottom: 0.9rem;
+            display: flex;
+            gap: 0.6rem;
+        }
+        .q-num {
+            font-weight: 700;
+            color: #2e6b9e;
+            min-width: 2rem;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-left: 2.4rem;
+        }
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            font-size: 0.98rem;
+            color: #1f3b5a;
+            background: #f9fcff;
+            padding: 0.5rem 0.9rem;
+            border-radius: 60px;
+            border: 1px solid #deeaf6;
+            transition: background 0.1s;
+            cursor: default;
+        }
+        .option input[type="radio"] {
+            margin-top: 0.25rem;
+            accent-color: #1f6390;
+            width: 1.1rem;
+            height: 1.1rem;
+            cursor: pointer;
+        }
+        .option label {
+            flex: 1;
+            cursor: pointer;
+            padding: 0.1rem 0;
+            font-weight: 450;
+        }
+        .option:hover {
+            background: #e7f1fc;
+            border-color: #9bc0e2;
+        }
+        .option.correct-highlight {
+            background: #e0f2e9;
+            border-left: 6px solid #1e8f5e;
+        }
+        .option.wrong-highlight {
+            background: #ffe6e6;
+            border-left: 6px solid #c0392b;
+        }
+        .btn-check {
+            background: #1a2b4c;
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 0.9rem 2.5rem;
+            border-radius: 60px;
+            width: fit-content;
+            margin: 2rem auto 1rem;
+            display: block;
+            cursor: pointer;
+            letter-spacing: 0.02em;
+            box-shadow: 0 8px 20px -6px #1a2b4c80;
+            transition: background 0.15s, transform 0.05s;
+            border: 1px solid #ffffff40;
+        }
+        .btn-check:hover {
+            background: #254a78;
+        }
+        .btn-check:active {
+            transform: scale(0.97);
+        }
+        .btn-reset {
+            background: transparent;
+            color: #1f4b76;
+            border: 2px solid #1f4b76;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.6rem 2rem;
+            border-radius: 60px;
+            margin: 0.25rem auto 0.5rem;
+            display: block;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .btn-reset:hover {
+            background: #1f4b7610;
+        }
+        .score-area {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #123456;
+            margin-top: 1.5rem;
+            min-height: 3rem;
+        }
+        .score-badge {
+            background: #1f4b76;
+            color: white;
+            padding: 0.3rem 1.6rem;
+            border-radius: 60px;
+            display: inline-block;
+            font-size: 1.2rem;
+            letter-spacing: 0.02em;
+        }
+        .feedback-note {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: #4b6589;
+            margin-top: 0.6rem;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #cddef1;
+            margin: 1.8rem 0 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1>🚗 Automotive Analytics & Technology <span>Quiz</span></h1>
+        <div class="subhead">Test your knowledge – 18 questions across analytics, ECU, design, and more</div>
+
+        <div id="quizForm">
+            <!-- ========== SECTION 1: ANALYTICS & DIGITAL TWINS ========== -->
+            <div class="section-title"><i>1</i> Analytics & Digital Twins</div>
+            <!-- Q1 -->
+            <div class="question-card" data-q="1" data-correct="B">
+                <div class="question-text"><span class="q-num">Q1.</span> Which type of analytics is used to identify why a particular automobile component failed?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A) Descriptive Analytics</label></div>
+                    <div class="option"><input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B) Diagnostic Analytics</label></div>
+                    <div class="option"><input type="radio" name="q1" value="C" id="q1c"><label for="q1c">C) Predictive Analytics</label></div>
+                    <div class="option"><input type="radio" name="q1" value="D" id="q1d"><label for="q1d">D) Prescriptive Analytics</label></div>
+                </div>
+            </div>
+            <!-- Q2 -->
+            <div class="question-card" data-q="2" data-correct="B">
+                <div class="question-text"><span class="q-num">Q2.</span> What is the primary purpose of a Battery Management System (BMS) in an electric vehicle?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A) To control vehicle speed</label></div>
+                    <div class="option"><input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B) To monitor and manage battery performance and safety</label></div>
+                    <div class="option"><input type="radio" name="q2" value="C" id="q2c"><label for="q2c">C) To operate the entertainment system</label></div>
+                    <div class="option"><input type="radio" name="q2" value="D" id="q2d"><label for="q2d">D) To improve aerodynamic efficiency</label></div>
+                </div>
+            </div>
+            <!-- Q3 -->
+            <div class="question-card" data-q="3" data-correct="B">
+                <div class="question-text"><span class="q-num">Q3.</span> Which technology enables vehicles to identify pedestrians, traffic signs and other objects using camera images?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A) Blockchain</label></div>
+                    <div class="option"><input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B) Computer Vision</label></div>
+                    <div class="option"><input type="radio" name="q3" value="C" id="q3c"><label for="q3c">C) Cloud Storage</label></div>
+                    <div class="option"><input type="radio" name="q3" value="D" id="q3d"><label for="q3d">D) Data Compression</label></div>
+                </div>
+            </div>
+            <!-- Q4 -->
+            <div class="question-card" data-q="4" data-correct="A">
+                <div class="question-text"><span class="q-num">Q4.</span> An automobile manufacturer wants to predict when a machine on its production line might require maintenance. Which technology is most suitable?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A) Predictive Maintenance</label></div>
+                    <div class="option"><input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B) Manual Inspection Only</label></div>
+                    <div class="option"><input type="radio" name="q4" value="C" id="q4c"><label for="q4c">C) Digital Marketing</label></div>
+                    <div class="option"><input type="radio" name="q4" value="D" id="q4d"><label for="q4d">D) Image Compression</label></div>
+                </div>
+            </div>
+            <!-- Q5 -->
+            <div class="question-card" data-q="5" data-correct="B">
+                <div class="question-text"><span class="q-num">Q5.</span> What is the main advantage of using Digital Twins in automobile manufacturing?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q5" value="A" id="q5a"><label for="q5a">A) Eliminating the need for physical vehicles</label></div>
+                    <div class="option"><input type="radio" name="q5" value="B" id="q5b"><label for="q5b">B) Creating virtual representations of physical systems for monitoring and simulation</label></div>
+                    <div class="option"><input type="radio" name="q5" value="C" id="q5c"><label for="q5c">C) Increasing vehicle weight</label></div>
+                    <div class="option"><input type="radio" name="q5" value="D" id="q5d"><label for="q5d">D) Replacing all automotive engineers</label></div>
+                </div>
+            </div>
+            <!-- Q6 -->
+            <div class="question-card" data-q="6" data-correct="D">
+                <div class="question-text"><span class="q-num">Q6.</span> Which of the following best describes Prescriptive Analytics?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q6" value="A" id="q6a"><label for="q6a">A) Recording historical production data</label></div>
+                    <div class="option"><input type="radio" name="q6" value="B" id="q6b"><label for="q6b">B) Identifying patterns in existing datasets</label></div>
+                    <div class="option"><input type="radio" name="q6" value="C" id="q6c"><label for="q6c">C) Forecasting future vehicle sales</label></div>
+                    <div class="option"><input type="radio" name="q6" value="D" id="q6d"><label for="q6d">D) Recommending actions based on analytical insights</label></div>
+                </div>
+            </div>
+
+            <!-- ========== SECTION 2: ECU, AUTOSAR, HYBRID ========== -->
+            <div class="section-title"><i>2</i> ECUs, AUTOSAR & Hybrid Systems</div>
+            <!-- Q7 (ECU primary function) -->
+            <div class="question-card" data-q="7" data-correct="B">
+                <div class="question-text"><span class="q-num">Q7.</span> What is the primary function of an Electronic Control Unit (ECU) in an automobile?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q7" value="A" id="q7a"><label for="q7a">A) To increase the vehicle's fuel tank capacity</label></div>
+                    <div class="option"><input type="radio" name="q7" value="B" id="q7b"><label for="q7b">B) To control and manage specific electronic functions</label></div>
+                    <div class="option"><input type="radio" name="q7" value="C" id="q7c"><label for="q7c">C) To manufacture engine components</label></div>
+                    <div class="option"><input type="radio" name="q7" value="D" id="q7d"><label for="q7d">D) To improve tyre grip mechanically</label></div>
+                </div>
+            </div>
+            <!-- Q8 (CAN) -->
+            <div class="question-card" data-q="8" data-correct="C">
+                <div class="question-text"><span class="q-num">Q8.</span> Which communication protocol is commonly used for communication between multiple electronic control units in a vehicle?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q8" value="A" id="q8a"><label for="q8a">A) HTTP</label></div>
+                    <div class="option"><input type="radio" name="q8" value="B" id="q8b"><label for="q8b">B) FTP</label></div>
+                    <div class="option"><input type="radio" name="q8" value="C" id="q8c"><label for="q8c">C) CAN</label></div>
+                    <div class="option"><input type="radio" name="q8" value="D" id="q8d"><label for="q8d">D) SMTP</label></div>
+                </div>
+            </div>
+            <!-- Q9 (AUTOSAR) -->
+            <div class="question-card" data-q="9" data-correct="A">
+                <div class="question-text"><span class="q-num">Q9.</span> What does AUTOSAR primarily aim to achieve in the automotive industry?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q9" value="A" id="q9a"><label for="q9a">A) Standardisation of automotive software architecture</label></div>
+                    <div class="option"><input type="radio" name="q9" value="B" id="q9b"><label for="q9b">B) Increasing vehicle engine displacement</label></div>
+                    <div class="option"><input type="radio" name="q9" value="C" id="q9c"><label for="q9c">C) Manufacturing lightweight tyres</label></div>
+                    <div class="option"><input type="radio" name="q9" value="D" id="q9d"><label for="q9d">D) Improving fuel quality</label></div>
+                </div>
+            </div>
+            <!-- Q10 (VCU) -->
+            <div class="question-card" data-q="10" data-correct="B">
+                <div class="question-text"><span class="q-num">Q10.</span> What is the primary responsibility of a Vehicle Control Unit (VCU) in an electric vehicle?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q10" value="A" id="q10a"><label for="q10a">A) Controlling the vehicle's entertainment system</label></div>
+                    <div class="option"><input type="radio" name="q10" value="B" id="q10b"><label for="q10b">B) Coordinating major vehicle-level operations</label></div>
+                    <div class="option"><input type="radio" name="q10" value="C" id="q10c"><label for="q10c">C) Manufacturing the battery cells</label></div>
+                    <div class="option"><input type="radio" name="q10" value="D" id="q10d"><label for="q10d">D) Controlling the air conditioning alone</label></div>
+                </div>
+            </div>
+            <!-- Q11 (HIL) -->
+            <div class="question-card" data-q="11" data-correct="B">
+                <div class="question-text"><span class="q-num">Q11.</span> Which testing method uses a real electronic control unit connected to a simulated environment?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q11" value="A" id="q11a"><label for="q11a">A) Manual Testing</label></div>
+                    <div class="option"><input type="radio" name="q11" value="B" id="q11b"><label for="q11b">B) Hardware-in-the-Loop (HIL)</label></div>
+                    <div class="option"><input type="radio" name="q11" value="C" id="q11c"><label for="q11c">C) Visual Inspection</label></div>
+                    <div class="option"><input type="radio" name="q11" value="D" id="q11d"><label for="q11d">D) Road Testing Only</label></div>
+                </div>
+            </div>
+            <!-- Q12 (series hybrid) -->
+            <div class="question-card" data-q="12" data-correct="B">
+                <div class="question-text"><span class="q-num">Q12.</span> In a series hybrid electric vehicle, which component directly drives the wheels?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q12" value="A" id="q12a"><label for="q12a">A) Internal combustion engine</label></div>
+                    <div class="option"><input type="radio" name="q12" value="B" id="q12b"><label for="q12b">B) Electric motor</label></div>
+                    <div class="option"><input type="radio" name="q12" value="C" id="q12c"><label for="q12c">C) Fuel tank</label></div>
+                    <div class="option"><input type="radio" name="q12" value="D" id="q12d"><label for="q12d">D) Exhaust system</label></div>
+                </div>
+            </div>
+
+            <!-- ========== SECTION 3: ERGONOMICS, DESIGN, MATERIALS ========== -->
+            <div class="section-title"><i>3</i> Ergonomics, Design & Materials</div>
+            <!-- Q13 (ergonomics) -->
+            <div class="question-card" data-q="13" data-correct="B">
+                <div class="question-text"><span class="q-num">Q13.</span> What is the primary objective of automotive ergonomics?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q13" value="A" id="q13a"><label for="q13a">A) Increasing engine displacement</label></div>
+                    <div class="option"><input type="radio" name="q13" value="B" id="q13b"><label for="q13b">B) Improving human comfort, safety and usability</label></div>
+                    <div class="option"><input type="radio" name="q13" value="C" id="q13c"><label for="q13c">C) Reducing vehicle manufacturing time only</label></div>
+                    <div class="option"><input type="radio" name="q13" value="D" id="q13d"><label for="q13d">D) Increasing aerodynamic drag</label></div>
+                </div>
+            </div>
+            <!-- Q14 (CFD) -->
+            <div class="question-card" data-q="14" data-correct="B">
+                <div class="question-text"><span class="q-num">Q14.</span> Which technology is commonly used to simulate airflow around a vehicle?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q14" value="A" id="q14a"><label for="q14a">A) CAN</label></div>
+                    <div class="option"><input type="radio" name="q14" value="B" id="q14b"><label for="q14b">B) CFD (Computational Fluid Dynamics)</label></div>
+                    <div class="option"><input type="radio" name="q14" value="C" id="q14c"><label for="q14c">C) GPS</label></div>
+                    <div class="option"><input type="radio" name="q14" value="D" id="q14d"><label for="q14d">D) ABS</label></div>
+                </div>
+            </div>
+            <!-- Q15 (clay modelling) -->
+            <div class="question-card" data-q="15" data-correct="B">
+                <div class="question-text"><span class="q-num">Q15.</span> What is the main purpose of clay modelling in automotive design?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q15" value="A" id="q15a"><label for="q15a">A) Testing engine performance</label></div>
+                    <div class="option"><input type="radio" name="q15" value="B" id="q15b"><label for="q15b">B) Developing and evaluating the physical form of a vehicle design</label></div>
+                    <div class="option"><input type="radio" name="q15" value="C" id="q15c"><label for="q15c">C) Measuring fuel efficiency</label></div>
+                    <div class="option"><input type="radio" name="q15" value="D" id="q15d"><label for="q15d">D) Programming vehicle electronics</label></div>
+                </div>
+            </div>
+            <!-- Q16 (carbon fibre) -->
+            <div class="question-card" data-q="16" data-correct="A">
+                <div class="question-text"><span class="q-num">Q16.</span> Which of the following materials is commonly used in high-performance vehicles for its high strength-to-weight ratio?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q16" value="A" id="q16a"><label for="q16a">A) Carbon fibre</label></div>
+                    <div class="option"><input type="radio" name="q16" value="B" id="q16b"><label for="q16b">B) Ordinary glass</label></div>
+                    <div class="option"><input type="radio" name="q16" value="C" id="q16c"><label for="q16c">C) Rubber</label></div>
+                    <div class="option"><input type="radio" name="q16" value="D" id="q16d"><label for="q16d">D) Cast iron</label></div>
+                </div>
+            </div>
+            <!-- Q17 (design thinking prototype) -->
+            <div class="question-card" data-q="17" data-correct="C">
+                <div class="question-text"><span class="q-num">Q17.</span> In the design thinking process, which stage involves building an initial model of a proposed solution?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q17" value="A" id="q17a"><label for="q17a">A) Empathise</label></div>
+                    <div class="option"><input type="radio" name="q17" value="B" id="q17b"><label for="q17b">B) Define</label></div>
+                    <div class="option"><input type="radio" name="q17" value="C" id="q17c"><label for="q17c">C) Prototype</label></div>
+                    <div class="option"><input type="radio" name="q17" value="D" id="q17d"><label for="q17d">D) Research</label></div>
+                </div>
+            </div>
+            <!-- Q18 (aerodynamic drag) -->
+            <div class="question-card" data-q="18" data-correct="B">
+                <div class="question-text"><span class="q-num">Q18.</span> What is the primary benefit of reducing aerodynamic drag in a vehicle?</div>
+                <div class="options">
+                    <div class="option"><input type="radio" name="q18" value="A" id="q18a"><label for="q18a">A) Increased air resistance</label></div>
+                    <div class="option"><input type="radio" name="q18" value="B" id="q18b"><label for="q18b">B) Improved energy efficiency</label></div>
+                    <div class="option"><input type="radio" name="q18" value="C" id="q18c"><label for="q18c">C) Increased vehicle weight</label></div>
+                    <div class="option"><input type="radio" name="q18" value="D" id="q18d"><label for="q18d">D) Reduced passenger visibility</label></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- buttons & score -->
+        <button class="btn-check" id="checkBtn">✅ Check Answers</button>
+        <button class="btn-reset" id="resetBtn">🔄 Reset Quiz</button>
+        <div class="score-area" id="scoreDisplay"></div>
+        <div class="feedback-note" id="feedbackNote"></div>
+    </div>
+
+    <script>
+        (function() {
+            // Map correct answers (just for internal check, data-correct used)
+            const questionCards = document.querySelectorAll('.question-card');
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const feedbackNote = document.getElementById('feedbackNote');
+
+            // Store original option backgrounds? We'll reset highlights on reset.
+            function clearHighlights() {
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('correct-highlight', 'wrong-highlight');
+                });
+                scoreDisplay.innerHTML = '';
+                feedbackNote.textContent = '';
+            }
+
+            // Reset all radio buttons
+            function resetRadios() {
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+
+            // Evaluate answers
+            function evaluateQuiz() {
+                clearHighlights();
+                let score = 0;
+                const total = questionCards.length;
+
+                questionCards.forEach(card => {
+                    const qNum = card.getAttribute('data-q');
+                    const correct = card.getAttribute('data-correct').trim();
+                    const selectedRadio = document.querySelector(`input[name="q${qNum}"]:checked`);
+                    const selectedValue = selectedRadio ? selectedRadio.value : null;
+
+                    // find the corresponding option container to highlight (optional, but nice)
+                    const options = card.querySelectorAll('.option');
+                    // reset any previous inline/class on options for this card (clearHighlights already did global)
+                    // highlight correct / wrong
+                    options.forEach(opt => {
+                        const radio = opt.querySelector('input[type="radio"]');
+                        if (!radio) return;
+                        const val = radio.value;
+                        // highlight correct answer always after check
+                        if (val === correct) {
+                            opt.classList.add('correct-highlight');
+                        }
+                        // if this radio was selected and it's wrong, highlight it red
+                        if (selectedValue === val && val !== correct) {
+                            opt.classList.add('wrong-highlight');
+                        }
+                    });
+
+                    if (selectedValue === correct) {
+                        score++;
+                    }
+                });
+
+                // display score
+                scoreDisplay.innerHTML = `<span class="score-badge">Score: ${score} / ${total}</span>`;
+                if (score === total) {
+                    feedbackNote.textContent = '🎉 Perfect! You are an automotive tech expert!';
+                } else if (score >= total * 0.7) {
+                    feedbackNote.textContent = '👍 Great job! Solid understanding.';
+                } else if (score >= total * 0.4) {
+                    feedbackNote.textContent = '📘 Not bad — review the highlights for learning.';
+                } else {
+                    feedbackNote.textContent = '🔧 Keep exploring! Check the correct answers above.';
+                }
+            }
+
+            // reset everything
+            function resetQuiz() {
+                resetRadios();
+                clearHighlights();
+                // remove any leftover highlight classes (double safety)
+                document.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('correct-highlight', 'wrong-highlight');
+                });
+                scoreDisplay.innerHTML = '';
+                feedbackNote.textContent = '';
+            }
+
+            // attach event listeners
+            checkBtn.addEventListener('click', evaluateQuiz);
+            resetBtn.addEventListener('click', resetQuiz);
+
+            // optional: clearing highlights when user changes answers? not needed, but we can clear when radios change to avoid stale colors.
+            // Better UX: when user clicks any radio, optionally remove highlights from that card or all. 
+            // We'll add a light listener: any radio change -> remove highlights from that card's options only (or all?). 
+            // For cleanliness, we remove all highlights when a radio changes. But that may remove correct highlighting from previous check.
+            // I think better: user will press check again to re-evaluate. So we can clear *all* highlights when any radio is toggled.
+            const allRadios = document.querySelectorAll('input[type="radio"]');
+            allRadios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    // remove all highlight classes from all options (since it will be re-evaluated on next check)
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('correct-highlight', 'wrong-highlight');
+                    });
+                    // also clear score display to avoid confusion? optionally.
+                    // we don't clear score, but it's fine; user may want to see previous score. Better keep.
+                    // But the highlight will disappear. That's fine.
+                });
+            });
+
+        })();
+    </script>
+</body>
+</html>
