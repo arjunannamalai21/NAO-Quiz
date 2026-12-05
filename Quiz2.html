@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAO 2026 – HMSI Knowledge Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0b1a2e 0%, #1a2f4a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .quiz-card {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 2.5rem;
+            box-shadow: 0 30px 50px -15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            overflow: hidden;
+            padding: 2rem 2rem 1.8rem;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 2px solid #e9eef4;
+            padding-bottom: 1.2rem;
+        }
+
+        .title-section h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #0a1a2b, #2a4a70);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .title-section .sub {
+            font-size: 0.9rem;
+            color: #607a99;
+            font-weight: 500;
+            margin-top: 0.2rem;
+            letter-spacing: 0.2px;
+        }
+
+        .badge {
+            background: #eef4fc;
+            color: #1e4a76;
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: 1px solid #c8d9ec;
+        }
+
+        .questions-wrap {
+            margin: 1.5rem 0 1rem;
+        }
+
+        .q-item {
+            background: #f9fcff;
+            border-radius: 1.4rem;
+            padding: 1.2rem 1.4rem 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2eaf4;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .q-item:hover {
+            border-color: #b8cce4;
+            box-shadow: 0 4px 12px rgba(20, 50, 80, 0.06);
+        }
+
+        .q-text {
+            font-weight: 600;
+            color: #0d2b48;
+            font-size: 1.03rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 0.5rem;
+            line-height: 1.45;
+        }
+
+        .q-num {
+            font-weight: 800;
+            color: #1f5a8e;
+            min-width: 1.8rem;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            padding-left: 2.2rem;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: #ffffff;
+            padding: 0.45rem 1rem 0.45rem 0.8rem;
+            border-radius: 60px;
+            border: 1px solid #dfe9f3;
+            transition: background 0.1s, border-color 0.1s;
+            cursor: pointer;
+        }
+
+        .option-row:hover {
+            background: #f0f7ff;
+            border-color: #9bb9db;
+        }
+
+        .option-row input[type="radio"] {
+            accent-color: #1f5a8e;
+            width: 1.1rem;
+            height: 1.1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option-row label {
+            font-size: 0.96rem;
+            color: #1e3c5c;
+            font-weight: 450;
+            cursor: pointer;
+            width: 100%;
+            padding: 0.1rem 0;
+        }
+
+        /* highlight classes for check */
+        .option-row.correct-option {
+            background: #e3f5e9;
+            border-color: #2e8b57;
+            border-left: 6px solid #2e8b57;
+        }
+
+        .option-row.wrong-option {
+            background: #ffeaea;
+            border-color: #c0392b;
+            border-left: 6px solid #c0392b;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.15s;
+            letter-spacing: 0.2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .btn-primary {
+            background: #0d2b48;
+            color: white;
+            box-shadow: 0 8px 16px -6px #0d2b4890;
+            border: 1px solid #ffffff30;
+        }
+
+        .btn-primary:hover {
+            background: #1a3f63;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1f5a8e;
+            border: 2px solid #b6cee6;
+        }
+
+        .btn-outline:hover {
+            background: #eef4fc;
+            border-color: #1f5a8e;
+        }
+
+        .score-panel {
+            background: #f2f8ff;
+            border-radius: 60px;
+            padding: 0.6rem 1.6rem;
+            font-weight: 600;
+            color: #0d2b48;
+            font-size: 1.1rem;
+            border: 1px solid #cddef1;
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .score-panel span {
+            color: #1f5a8e;
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-left: 0.2rem;
+        }
+
+        .feedback-msg {
+            font-size: 0.95rem;
+            color: #47678b;
+            margin-top: 0.7rem;
+            text-align: right;
+            font-weight: 450;
+        }
+
+        .footer-note {
+            margin-top: 1.6rem;
+            font-size: 0.8rem;
+            color: #8ba0b8;
+            text-align: center;
+            border-top: 1px solid #e2eaf4;
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-card">
+        <div class="header">
+            <div class="title-section">
+                <h1>NAO 2026 – HMSI Knowledge Quiz</h1>
+                <div class="sub">10 questions · Honda Motorcycle & Scooter India</div>
+            </div>
+            <div class="badge">⚡ Interactive</div>
+        </div>
+
+        <div class="questions-wrap" id="quizContainer">
+            <!-- Q1 -->
+            <div class="q-item" data-q="1" data-correct="B">
+                <div class="q-text"><span class="q-num">Q1.</span> What does PGM-FI stand for?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q1" value="A" id="q1a"><label for="q1a">A) Programmed Gas Management and Fuel Injection</label></div>
+                    <div class="option-row"><input type="radio" name="q1" value="B" id="q1b"><label for="q1b">B) Programmed Fuel Injection</label></div>
+                    <div class="option-row"><input type="radio" name="q1" value="C" id="q1c"><label for="q1c">C) Power Generated Motor Fuel Integration</label></div>
+                    <div class="option-row"><input type="radio" name="q1" value="D" id="q1d"><label for="q1d">D) Performance Guided Fuel Ignition</label></div>
+                </div>
+            </div>
+            <!-- Q2 -->
+            <div class="q-item" data-q="2" data-correct="B">
+                <div class="q-text"><span class="q-num">Q2.</span> Which component converts the reciprocating motion of a piston into rotary motion?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q2" value="A" id="q2a"><label for="q2a">A) Camshaft</label></div>
+                    <div class="option-row"><input type="radio" name="q2" value="B" id="q2b"><label for="q2b">B) Crankshaft</label></div>
+                    <div class="option-row"><input type="radio" name="q2" value="C" id="q2c"><label for="q2c">C) Flywheel</label></div>
+                    <div class="option-row"><input type="radio" name="q2" value="D" id="q2d"><label for="q2d">D) Clutch</label></div>
+                </div>
+            </div>
+            <!-- Q3 -->
+            <div class="q-item" data-q="3" data-correct="B">
+                <div class="q-text"><span class="q-num">Q3.</span> What is the primary function of a catalytic converter in a motorcycle?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q3" value="A" id="q3a"><label for="q3a">A) Increase engine power</label></div>
+                    <div class="option-row"><input type="radio" name="q3" value="B" id="q3b"><label for="q3b">B) Reduce harmful exhaust emissions</label></div>
+                    <div class="option-row"><input type="radio" name="q3" value="C" id="q3c"><label for="q3c">C) Improve suspension</label></div>
+                    <div class="option-row"><input type="radio" name="q3" value="D" id="q3d"><label for="q3d">D) Increase fuel tank capacity</label></div>
+                </div>
+            </div>
+            <!-- Q4 -->
+            <div class="q-item" data-q="4" data-correct="B">
+                <div class="q-text"><span class="q-num">Q4.</span> Which Honda technology integrates the starter motor and alternator functions into one unit?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q4" value="A" id="q4a"><label for="q4a">A) PGM-FI</label></div>
+                    <div class="option-row"><input type="radio" name="q4" value="B" id="q4b"><label for="q4b">B) ACG Starter</label></div>
+                    <div class="option-row"><input type="radio" name="q4" value="C" id="q4c"><label for="q4c">C) ABS</label></div>
+                    <div class="option-row"><input type="radio" name="q4" value="D" id="q4d"><label for="q4d">D) CBS</label></div>
+                </div>
+            </div>
+            <!-- Q5 -->
+            <div class="q-item" data-q="5" data-correct="A">
+                <div class="q-text"><span class="q-num">Q5.</span> What is the main purpose of a continuously variable transmission (CVT) in a scooter?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q5" value="A" id="q5a"><label for="q5a">A) Provide continuously varying transmission ratios</label></div>
+                    <div class="option-row"><input type="radio" name="q5" value="B" id="q5b"><label for="q5b">B) Control fuel injection</label></div>
+                    <div class="option-row"><input type="radio" name="q5" value="C" id="q5c"><label for="q5c">C) Prevent wheel locking</label></div>
+                    <div class="option-row"><input type="radio" name="q5" value="D" id="q5d"><label for="q5d">D) Increase engine displacement</label></div>
+                </div>
+            </div>
+            <!-- Q6 -->
+            <div class="q-item" data-q="6" data-correct="B">
+                <div class="q-text"><span class="q-num">Q6.</span> Which of the following is a major advantage of liquid-cooled engines over air-cooled engines?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q6" value="A" id="q6a"><label for="q6a">A) They do not require maintenance</label></div>
+                    <div class="option-row"><input type="radio" name="q6" value="B" id="q6b"><label for="q6b">B) They provide more controlled engine temperature management</label></div>
+                    <div class="option-row"><input type="radio" name="q6" value="C" id="q6c"><label for="q6c">C) They eliminate the need for engine oil</label></div>
+                    <div class="option-row"><input type="radio" name="q6" value="D" id="q6d"><label for="q6d">D) They do not produce exhaust emissions</label></div>
+                </div>
+            </div>
+            <!-- Q7 -->
+            <div class="q-item" data-q="7" data-correct="B">
+                <div class="q-text"><span class="q-num">Q7.</span> What is the primary function of a motorcycle's differential?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q7" value="A" id="q7a"><label for="q7a">A) Control fuel delivery</label></div>
+                    <div class="option-row"><input type="radio" name="q7" value="B" id="q7b"><label for="q7b">B) Allow driven wheels to rotate at different speeds while turning</label></div>
+                    <div class="option-row"><input type="radio" name="q7" value="C" id="q7c"><label for="q7c">C) Increase engine compression</label></div>
+                    <div class="option-row"><input type="radio" name="q7" value="D" id="q7d"><label for="q7d">D) Control the ignition system</label></div>
+                </div>
+            </div>
+            <!-- Q8 -->
+            <div class="q-item" data-q="8" data-correct="B">
+                <div class="q-text"><span class="q-num">Q8.</span> In a four-stroke petrol engine, during which stroke does the spark plug ignite the compressed air-fuel mixture?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q8" value="A" id="q8a"><label for="q8a">A) Intake stroke</label></div>
+                    <div class="option-row"><input type="radio" name="q8" value="B" id="q8b"><label for="q8b">B) Compression stroke</label></div>
+                    <div class="option-row"><input type="radio" name="q8" value="C" id="q8c"><label for="q8c">C) Power stroke</label></div>
+                    <div class="option-row"><input type="radio" name="q8" value="D" id="q8d"><label for="q8d">D) Exhaust stroke</label></div>
+                </div>
+            </div>
+            <!-- Q9 -->
+            <div class="q-item" data-q="9" data-correct="A">
+                <div class="q-text"><span class="q-num">Q9.</span> Which manufacturing approach focuses on minimising waste and maximising production efficiency?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q9" value="A" id="q9a"><label for="q9a">A) Lean Manufacturing</label></div>
+                    <div class="option-row"><input type="radio" name="q9" value="B" id="q9b"><label for="q9b">B) Mass Customisation</label></div>
+                    <div class="option-row"><input type="radio" name="q9" value="C" id="q9c"><label for="q9c">C) Reverse Engineering</label></div>
+                    <div class="option-row"><input type="radio" name="q9" value="D" id="q9d"><label for="q9d">D) Traditional Casting</label></div>
+                </div>
+            </div>
+            <!-- Q10 -->
+            <div class="q-item" data-q="10" data-correct="B">
+                <div class="q-text"><span class="q-num">Q10.</span> What is the primary purpose of a motorcycle's Engine Control Unit (ECU)?</div>
+                <div class="options-grid">
+                    <div class="option-row"><input type="radio" name="q10" value="A" id="q10a"><label for="q10a">A) To mechanically operate the gearbox</label></div>
+                    <div class="option-row"><input type="radio" name="q10" value="B" id="q10b"><label for="q10b">B) To electronically monitor and control engine functions</label></div>
+                    <div class="option-row"><input type="radio" name="q10" value="C" id="q10c"><label for="q10c">C) To increase tyre pressure</label></div>
+                    <div class="option-row"><input type="radio" name="q10" value="D" id="q10d"><label for="q10d">D) To control the vehicle's body structure</label></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <div class="btn-group">
+                <button class="btn btn-primary" id="checkBtn">✓ Check Answers</button>
+                <button class="btn btn-outline" id="resetBtn">⟲ Reset</button>
+            </div>
+            <div class="score-panel" id="scorePanel">Score: <span id="scoreValue">0 / 10</span></div>
+        </div>
+        <div class="feedback-msg" id="feedbackMsg"></div>
+        <div class="footer-note">NAO 2026 · HMSI Knowledge Quiz — select an option for each question, then click Check Answers.</div>
+    </div>
+
+    <script>
+        (function() {
+            const qItems = document.querySelectorAll('.q-item');
+            const checkBtn = document.getElementById('checkBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const scoreValue = document.getElementById('scoreValue');
+            const feedbackMsg = document.getElementById('feedbackMsg');
+
+            // Clear all highlights
+            function clearHighlights() {
+                document.querySelectorAll('.option-row').forEach(row => {
+                    row.classList.remove('correct-option', 'wrong-option');
+                });
+            }
+
+            // Reset all radios
+            function resetRadios() {
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    radio.checked = false;
+                });
+            }
+
+            // Reset entire quiz
+            function resetQuiz() {
+                resetRadios();
+                clearHighlights();
+                scoreValue.textContent = '0 / 10';
+                feedbackMsg.textContent = '';
+            }
+
+            // Evaluate quiz
+            function evaluateQuiz() {
+                clearHighlights();
+                let score = 0;
+                const total = qItems.length; // 10
+
+                qItems.forEach(item => {
+                    const qNum = item.getAttribute('data-q');
+                    const correct = item.getAttribute('data-correct').trim();
+                    const selectedRadio = document.querySelector(`input[name="q${qNum}"]:checked`);
+                    const selectedVal = selectedRadio ? selectedRadio.value : null;
+
+                    // Get all option rows for this question
+                    const optionRows = item.querySelectorAll('.option-row');
+
+                    optionRows.forEach(row => {
+                        const radio = row.querySelector('input[type="radio"]');
+                        if (!radio) return;
+                        const val = radio.value;
+
+                        // Highlight correct answer
+                        if (val === correct) {
+                            row.classList.add('correct-option');
+                        }
+
+                        // If selected and wrong, highlight in red
+                        if (selectedVal === val && val !== correct) {
+                            row.classList.add('wrong-option');
+                        }
+                    });
+
+                    if (selectedVal === correct) {
+                        score++;
+                    }
+                });
+
+                scoreValue.textContent = `${score} / ${total}`;
+
+                // Feedback message
+                if (score === total) {
+                    feedbackMsg.textContent = '🏆 Perfect score! Excellent Honda knowledge.';
+                } else if (score >= 8) {
+                    feedbackMsg.textContent = '🌟 Great job! You know your HMSI tech.';
+                } else if (score >= 5) {
+                    feedbackMsg.textContent = '📘 Good effort! Review the highlighted answers.';
+                } else {
+                    feedbackMsg.textContent = '🔧 Keep learning — check the correct answers above.';
+                }
+            }
+
+            // Attach event listeners
+            checkBtn.addEventListener('click', evaluateQuiz);
+            resetBtn.addEventListener('click', resetQuiz);
+
+            // When any radio changes, clear highlights (so old check results don't linger)
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    clearHighlights();
+                    // Optionally reset score display to avoid confusion? Keep it but it's fine.
+                    // But we can keep the score as is. However, if user changes answer, the previous score remains misleading.
+                    // We'll reset score display to '—' or keep? Better to show '—' or reset to 0? 
+                    // Many quizzes keep the old score until re-check. We'll keep it but the highlights vanish.
+                    // Optionally clear feedbackMsg? 
+                    feedbackMsg.textContent = '';
+                });
+            });
+
+            // Initialize (nothing selected)
+            resetQuiz();
+        })();
+    </script>
+</body>
+</html>
